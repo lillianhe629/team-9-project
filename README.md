@@ -1,8 +1,8 @@
-# Final project: Cybersecurity Risk Disclosure Around the SEC’s 2023 Rule
+# Cybersecurity Risk Disclosure Around the SEC’s 2023 Rule
 
-This project examines how cybersecurity-related language in the Item 1A Risk Factors sections of major software companies’ annual 10-K filings changed around the SEC’s 2023 cybersecurity disclosure rule. We compare filings from Adobe, Microsoft, and Oracle between 2021 and 2025.
+This project examines how cybersecurity-related language in the Item 1A Risk Factors sections of three software companies’ annual 10-K filings changed around the SEC’s 2023 cybersecurity disclosure rule. We compare filings from Adobe, Microsoft, and Oracle between 2021 and 2025.
 
-Our analysis combines quantitative text measures with manually reviewed examples. We first validate and clean the extracted Item 1A texts, then identify cybersecurity-related language and calculate standardized frequencies per 10,000 words. We compare changes across companies and between the pre-rule and post-rule periods.
+Our analysis combines quantitative text measures with manual validation. We first inspect the extracted Item 1A texts and document remaining boundary artifacts, then identify a narrow set of cybersecurity terms and calculate standardized frequencies per 10,000 words. We compare patterns across companies and between the pre-rule and post-rule periods. SEC and Federal Register records will provide the regulatory timeline for the final report.
 
 The analysis is descriptive. It identifies changes that occurred around the regulatory development but does not establish that the SEC rule caused those changes.
 
@@ -10,21 +10,14 @@ The analysis is descriptive. It identifies changes that occurred around the regu
 
 ## Project overview
 
-1. Research question: How did cybersecurity-related language in Item 1A Risk Factors change among Adobe, Microsoft, and Oracle around the SEC’s 2023 cybersecurity disclosure rule?
-
-2. Team members: Lillian He、Tianqing Xu、Juan Yang、George Yu
-
-3. Unit of analysis: One company-year Item 1A Risk Factors section from an annual 10-K filing.
-
-4. Data source: SEC EDGAR annual 10-K filings.
-
-5. Coverage: Adobe, Microsoft, and Oracle, filing years 2021–2025, for a total of 15 filings.
-
-6. Method: Text cleaning, validated cybersecurity keyword measurement, standardized frequencies per 10,000 words, company comparisons, and manual review of selected sentences.
-
-7. Preliminary result: Adobe and Microsoft show increases in measured cybersecurity-related language after 2023, while Oracle remains comparatively stable. These results will be recalculated after keyword validation.
-
-8. Important limitation: The project analyzes Item 1A rather than companies’ complete cybersecurity disclosures. It is a small descriptive sample and does not support causal or sector-wide conclusions.
+- **Research question:** How did cybersecurity-related language in Item 1A Risk Factors change among Adobe, Microsoft, and Oracle around the SEC’s 2023 cybersecurity disclosure rule?
+- **Team members:** Lillian He, Tianqing Xu, Juan Yang, and George Yu.
+- **Unit of analysis:** One company-year Item 1A Risk Factors section from an annual 10-K filing.
+- **Data source:** SEC EDGAR annual 10-K filings. SEC and Federal Register records will be added for the policy timeline.
+- **Coverage:** Adobe, Microsoft, and Oracle, filing years 2021–2025, for a total of 15 filings.
+- **Method:** Extraction-quality checks, a narrow non-overlapping cybersecurity keyword dictionary, standardized frequencies per 10,000 words, descriptive pre/post comparisons, and manual review of selected keyword contexts. A cleaned-text version will be used for the final estimates after boundary review is complete.
+- **Preliminary result:** The narrow-dictionary measure increases in the post-rule period for all three firms, but the magnitude differs substantially: Adobe shows the largest increase, Microsoft a more moderate increase, and Oracle a comparatively small change.
+- **Important limitation:** The project analyzes Item 1A rather than companies’ complete cybersecurity disclosures. The 2023 rule created a separate Item 1C for cybersecurity reporting, so relevant language may move outside Item 1A. The small descriptive sample does not support causal or sector-wide conclusions.
 
 ## Start here
 
@@ -128,12 +121,15 @@ A simple notebook-first workflow is:
 
 ### Current run order
 
-Replace this example with your actual files:
+Run the project from the repository root in the following order:
 
-1. `[data-access step or script]`
-2. `[preparation notebook or script]`
-3. `[analysis notebook]`
-4. `[figure or table step]`
+1. Confirm that `sec_edgar_student_starter/sec_risk_factors.csv` is available.
+2. Open `sec_edgar_student_starter/eda_analysis.ipynb` and select the project `.venv` kernel.
+3. Restart the kernel and run all cells from top to bottom. The notebook checks coverage, applies the narrow keyword dictionary, constructs the pre/post comparison, draws the figures, and creates a manual-validation sample.
+4. Review `sec_edgar_student_starter/keyword_validation_sample.csv` and complete the `is_relevant` and `notes` columns before treating the keyword results as final.
+5. Verify the generated tables and figures against the notebook outputs, then use the verified results in `docs/index.md`.
+
+The current analysis files remain in `sec_edgar_student_starter/`. Before final submission, stable notebooks, data documentation, and public-safe figures should be moved to the standard `notebooks/`, `data/`, and `docs/assets/` folders, with paths updated accordingly.
 
 ## Working together with GitHub
 
@@ -178,11 +174,14 @@ Complete this section during the repository-setup lab.
 
 ## Data and privacy
 
-- **Source and access method:** [URL, API, archive, or other source]
-- **Coverage:** [Dates, filters, sample, and exclusions]
-- **What may be committed:** [Small public files, derived files, or none]
-- **What must stay outside GitHub:** [Restricted, identifying, or large files]
-- **How a new reader can obtain or reconstruct the data:** [Instructions]
+- **Source and access method:** Public SEC EDGAR 10-K filings supplied through the course starter dataset, with a source URL and source hash for each filing. SEC and Federal Register records will be used to document the policy timeline in the final report.
+- **Coverage:** Fifteen original annual 10-K filings: Adobe, Microsoft, and Oracle for filing years 2021–2025. The text dataset contains Item 1A Risk Factors only; Item 1C and other filing sections are excluded from the main text measure.
+- **Unit of analysis:** One company’s Item 1A section in one filing year.
+- **Quality checks:** All 15 expected company-years are present, with no missing risk text, source URL, or word count. Extracted sections range from 9,722 to 11,957 words. Adobe 2022–2024 and Microsoft 2021–2025 contain minor trailing page or navigation artifacts that require cleaning or manual confirmation.
+- **Ethics and privacy:** The filings and regulatory records are public corporate documents and contain no private research participants. The principal ethical concern is accurate interpretation rather than personal privacy.
+- **What may be committed:** Public source links, course-provided text data when permitted, analysis code, small derived CSV files, validation records, and public-safe figures.
+- **What must stay outside GitHub:** Credentials, API tokens, `.env` files, private data, and any material whose license or course terms prohibit redistribution.
+- **How to reconstruct the data:** Use the SEC source URLs in `sec_risk_factors.csv`, or rerun the course starter notebook with an SEC-compliant user-agent after confirming the sample and access instructions.
 
 Never commit passwords, API keys, tokens, `.env` files, private data, or files
 you do not have permission to share. The template ignores `data/raw/` and
@@ -191,14 +190,13 @@ commit.
 
 ## Results and interpretation
 
-Complete this section as the analysis develops.
-
-- **Main finding:** [Result with the relevant unit, count, or metric]
-- **Evidence:** [Notebook, figure, or table that supports it]
-- **Validation:** [Check, baseline, comparison, or inspected examples]
-- **Limitations:** [Where the evidence or method can fail]
-- **Strongest claim supported:** [A bounded conclusion]
-- **Claim not supported:** [A tempting conclusion the project cannot make]
+- **Preliminary main finding:** Using a narrow, non-overlapping keyword dictionary, average cybersecurity mentions per 10,000 words are higher in the defined post-rule period for all three firms. The estimated changes are approximately 128% for Adobe, 16% for Microsoft, and 11% for Oracle. Adobe therefore shows the largest measured shift, while Oracle is comparatively stable.
+- **Evidence:** `sec_edgar_student_starter/eda_analysis.ipynb`, `cybersecurity_analysis_results.csv`, `pre_post_comparison.csv`, and the keyword-density trend figure.
+- **Validation:** The dataset has complete company-year coverage and reproducible word counts. The narrow dictionary avoids the earlier double counting caused by overlapping terms such as `cybersecurity`, `cyber`, and `security`. A stratified sample of keyword contexts is stored in `keyword_validation_sample.csv`; its human-review fields must be completed before the result is described as fully validated.
+- **Interpretation:** The timing and magnitude of change differ across firms. This variation is consistent with firms adapting their disclosure language differently, rather than responding in a single uniform way.
+- **Limitations:** The sample contains only 15 filings from three firms. Keyword frequency measures prominence, not disclosure quality or actual cyber risk. Filing year and fiscal report year differ, and the pre/post classification depends on the chosen rule-effective date. Item 1C is outside the main dataset. Remaining extraction artifacts and dictionary false positives may affect the estimates.
+- **Strongest claim supported:** Cybersecurity-related language in Item 1A changed around the SEC’s 2023 rule, with a much larger measured increase for Adobe than for Microsoft or Oracle under the current dictionary and period definition.
+- **Claim not supported:** The analysis cannot establish that the SEC rule caused the changes, that the firms’ actual cybersecurity risk increased, or that the pattern generalizes to the software industry.
 
 ## Final project website
 
