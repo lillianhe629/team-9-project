@@ -1,603 +1,177 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cybersecurity Disclosure Shifts Under the 2023 SEC Rule | COMPSS 211A</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            sand: '#FAF8F5',
-            champagne: '#F2ECE4',
-            khaki: '#E5DDD0',
-            stone: '#D4C9B8',
-            ink: '#1F2421',
-            muted: '#5A605C',
-            terracotta: '#B85D3B',
-            sage: '#4A6B5D',
-            slateaccent: '#3B596A'
-          },
-          fontFamily: {
-            serif: ['Newsreader', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #FAF8F5;
-      color: #1F2421;
-    }
-    .card-surface {
-      background-color: #FFFFFF;
-      border: 1px solid #E5DDD0;
-      box-shadow: 0 2px 10px rgba(31, 36, 33, 0.03);
-    }
-    @media print {
-      nav, .no-print { display: none !important; }
-      body { background-color: #FFFFFF !important; }
-      section { break-inside: avoid; page-break-inside: avoid; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
-      .card-surface { box-shadow: none !important; border: 1px solid #D4C9B8 !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybersecurity Risk-Disclosure Language Around the 2023 SEC Rule | COMPSS 211A</title>
+<style>
+:root{--bg:#FAF8F5;--ink:#1F2421;--mut:#5A605C;--line:#E5DDD0;--card:#fff;--acc:#B85D3B;--chip:#F2ECE4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:sticky;top:0;background:rgba(250,248,245,.96);border-bottom:1px solid var(--line);padding:.6rem 1rem;font-size:.85rem;z-index:5}
+nav a{color:var(--mut);margin-right:1rem;text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+main,header{max-width:960px;margin:0 auto;padding:0 1.25rem}
+header{padding-top:2.5rem;padding-bottom:1rem}
+h1{font:600 2rem/1.2 Georgia,serif;margin:.2rem 0 .6rem}
+h2{font:600 1.5rem Georgia,serif;margin:0 0 .6rem}
+h3{font-size:1.05rem;margin:1.2rem 0 .4rem}
+section{padding:2rem 0;border-top:1px solid var(--line)}
+.team{color:var(--mut);font-size:.95rem}
+.sum{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0}
+figure{margin:1rem 0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:.88rem;color:var(--mut);margin-top:.4rem}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem;background:#fff}
+th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--chip)}
+code{background:var(--chip);padding:.05rem .3rem;border-radius:4px;font-size:.88em}
+a{color:#3B596A}
+.tag{font-size:.75rem;font-weight:600;padding:.1rem .45rem;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.R{background:#E8EEF1}.C{background:#F6E6DF}.H{background:#EEE}
+footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--mut);font-size:.85rem;text-align:center}
+@media print{nav{display:none}section{break-inside:avoid}}
+</style>
 </head>
-<body class="font-sans antialiased selection:bg-khaki selection:text-ink">
+<body>
+<nav>
+<a href="#overview">Overview</a><a href="#question">Question</a><a href="#data">Data</a><a href="#methods">Methods</a><a href="#findings">Findings</a><a href="#validation">Validation</a><a href="#interpretation">Interpretation &amp; Limitations</a><a href="#repro">Reproducibility</a><a href="#refs">References</a>
+</nav>
 
-  <!-- Sticky Navigation Bar -->
-  <nav class="sticky top-0 z-50 bg-sand/95 backdrop-blur-md border-b border-khaki">
-    <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
-      <a href="#overview" class="font-serif font-semibold text-base tracking-tight text-ink">
-        COMPSS 211A <span class="text-muted font-normal mx-1">|</span> <span class="text-terracotta">SEC Cyber Disclosure</span>
-      </a>
-      <div class="hidden md:flex items-center space-x-6 text-xs font-medium text-muted">
-        <a href="#overview" class="hover:text-ink transition">Overview</a>
-        <a href="#methods" class="hover:text-ink transition">Data & Methods</a>
-        <a href="#findings" class="hover:text-ink transition">Key Findings</a>
-        <a href="#validation" class="hover:text-ink transition">Manual Validation</a>
-        <a href="#implications" class="hover:text-ink transition">Implications & Limits</a>
-      </div>
-    </div>
-  </nav>
+<header id="overview">
+<h1>Cybersecurity Risk-Disclosure Language Around the 2023 SEC Rule: Adobe, Microsoft, and Oracle, 2021–2025</h1>
+<div class="team"><strong>Team 9:</strong> Claudia Tianqin Xu, George Junyi Yu, Vicky Juan Yang, Lilian Honglin He<br>COMPSS 211A Final Project</div>
+<div class="sum"><strong>Summary.</strong> We counted cybersecurity-related keywords in the risk-factor section (Item 1A) of 15 annual reports (10-Ks) from Adobe, Microsoft, and Oracle. Adobe’s keyword rate rose sharply after the SEC adopted its 2023 cybersecurity disclosure rule (6.39 to 16.46 mentions per 10,000 words between filing years 2023 and 2024), Microsoft’s rose gradually, and Oracle’s changed little. Part of Adobe’s increase appears next to references to the SEC rule itself. This is a descriptive comparison and does not show that the rule caused these changes.</div>
+</header>
 
-  <!-- 1. HERO & RESEARCH QUESTION -->
-  <header id="overview" class="max-w-5xl mx-auto px-6 pt-14 pb-12 border-b border-khaki">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne border border-khaki text-xs font-medium text-muted mb-5">
-      <span>Computational Social Science Final Project</span>
-      <span>•</span>
-      <span>SEC EDGAR Item 1A (FY2021–FY2025)</span>
-    </div>
-    <h1 class="font-serif text-3xl md:text-5xl font-semibold leading-tight text-ink mb-5">
-      How Do Enterprise Software Firms Adjust Cybersecurity Risk Disclosures Around the 2023 SEC Rule?
-    </h1>
-    <p class="text-base md:text-lg text-muted leading-relaxed max-w-3xl mb-8">
-      A longitudinal comparative text analysis of <strong class="text-ink font-semibold">15 Form 10-K filings</strong> across <strong class="text-ink font-semibold">Adobe, Microsoft, and Oracle</strong> examining whether uniform regulatory mandates produce convergent or divergent corporate risk communication.
-    </p>
+<main>
+<section id="question">
+<h2>Research question and motivation</h2>
+<p><strong>Research question:</strong> How did cybersecurity-related keyword frequency in Item 1A of Adobe, Microsoft, and Oracle 10-K filings change from 2021 to 2025, particularly around the SEC’s 2023 cybersecurity disclosure rule?</p>
+<p><strong>Why it matters.</strong> Firms facing the same new rule do not always respond in the same way. In organizational sociology and institutional theory, how firms word their public risk statements can show whether a rule changes everyone’s behavior, or whether firms respond differently and at different times. Risk disclosures are also messages to investors and regulators, so they are a form of organizational communication, not a direct measure of how risky a firm is.</p>
+<p><strong>Key terms.</strong> A <em>10-K</em> is a U.S. public company’s annual report. <em>Item 1A</em> is its Risk Factors section. The SEC’s 2023 rule (adopted July 26, 2023; first annual disclosures required for fiscal years ending on or after December 15, 2023) requires companies to report material cybersecurity incidents and to describe their cybersecurity risk management in a new section, <em>Item 1C</em>.</p>
+</section>
 
-    <!-- Research Question & Motivation Grid -->
-    <div class="grid md:grid-cols-3 gap-5">
-      <div class="md:col-span-2 card-surface rounded-xl p-6">
-        <div class="text-xs font-mono uppercase tracking-wider text-terracotta font-semibold mb-2">Core Research Question</div>
-        <p class="font-serif text-xl text-ink leading-snug mb-3">
-          How did cybersecurity disclosure frequency and framing change in Item 1A Risk Factors across major enterprise software firms before and after the 2023 SEC Cybersecurity Disclosure Rule?
-        </p>
-        <p class="text-sm text-muted leading-relaxed">
-          <strong class="text-ink">Social Science Motivation:</strong> In organizational sociology and institutional theory, firms facing identical regulatory shocks rarely respond uniformly. Analyzing how firms alter risk narratives reveals whether disclosure expansion reflects substantive operational framing or defensive compliance language—and whether firms react ahead of mandatory enforcement deadlines.
-        </p>
-      </div>
+<section id="data">
+<h2>Data</h2>
+<ul>
+<li><strong>Source:</strong> Item 1A text from annual 10-K filings on <a href="https://www.sec.gov/edgar">SEC EDGAR</a>, extracted and supplied by the course instructors.</li>
+<li><strong>Unit of analysis:</strong> one row is one company’s Item 1A in one filing year.</li>
+<li><strong>Coverage:</strong> Adobe (ADBE), Microsoft (MSFT), and Oracle (ORCL); filing years 2021–2025; 15 filings in total (3 firms × 5 years). We keep Item 1A only and do not analyze other sections. Years on this page are <em>filing years</em>, not fiscal years: for example, Adobe’s 2024 filing covers a fiscal period that ended December 1, 2023.</li>
+<li><strong>Access and ethics:</strong> The filings are public and contain no personal data. The extraction may still contain page numbers, headings, or table-of-contents fragments. The sample is three large software firms, so it is not representative of all companies.</li>
+</ul>
+</section>
 
-      <div class="bg-champagne border border-khaki rounded-xl p-6 flex flex-col justify-between">
-        <div>
-          <div class="text-xs font-mono uppercase tracking-wider text-muted font-semibold mb-3">Corpus Snapshot</div>
-          <ul class="space-y-2.5 text-sm">
-            <li class="flex justify-between border-b border-khaki pb-1.5">
-              <span class="text-muted">Firms Analyzed</span>
-              <span class="font-semibold text-ink">Adobe, Microsoft, Oracle</span>
-            </li>
-            <li class="flex justify-between border-b border-khaki pb-1.5">
-              <span class="text-muted">Filings & Window</span>
-              <span class="font-semibold text-ink">15 10-Ks (2021–2025)</span>
-            </li>
-            <li class="flex justify-between border-b border-khaki pb-1.5">
-              <span class="text-muted">Section Extracted</span>
-              <span class="font-semibold text-ink">Item 1A (Risk Factors)</span>
-            </li>
-            <li class="flex justify-between">
-              <span class="text-muted">Primary Metric</span>
-              <span class="font-semibold text-terracotta">Mentions / 10,000 words</span>
-            </li>
-          </ul>
-        </div>
-        <div class="mt-4 pt-3 border-t border-khaki text-xs text-muted">
-          Rule Adopted: <strong class="text-ink">Jul 26, 2023</strong><br/>
-          Mandatory Compliance: <strong class="text-ink">Dec 15, 2023</strong>
-        </div>
-      </div>
-    </div>
-  </header>
+<section id="methods">
+<h2>Methods</h2>
+<p><strong>1. Keyword rate.</strong> We count five groups of expressions, ignoring capitalization: <code>cybersecurity</code>, <code>cyberattack</code>/<code>cyber-attack</code>, <code>cyber threat</code>, <code>ransomware</code>, and <code>data breach</code>. We leave out ambiguous words such as “security,” “incident,” and “cyber.” Because filings differ in length, we report <strong>mentions per 10,000 Item 1A words</strong>. This measures how often this language appears, not how complete a firm’s disclosure is.</p>
+<p><strong>2. Before/after comparison with two cutoffs.</strong> Main cutoff: filings whose fiscal period ends on or after <strong>December 15, 2023</strong> (the compliance threshold) count as “Post.” As a sensitivity check we also use the <strong>July 26, 2023</strong> adoption date.</p>
+<p><strong>3. Manual validation.</strong> We randomly sampled 5 keyword matches per firm (random seed 42), read the surrounding text, and labeled each as <em>Risk-related</em>, <em>Compliance-related</em>, <em>Heading only</em>, or <em>Unclear</em>. Two team members read and labeled the excerpts and settled disagreements by discussion.</p>
+<p><strong>4. SEC-reference split.</strong> We flag each match whose surrounding text (250 characters on each side) contains “Securities and Exchange Commission,” “SEC,” “Form 8-K,” or “Item 1C.” This is a rough indicator and misses other rule-related wording.</p>
+<p>We also tried semantic embeddings but dropped them: long documents get truncated, and whole-section averages mix cybersecurity with many unrelated risk topics. Code: <a href="https://github.com/lillianhe629/team-9-project/blob/main/sec_edgar_student_starter/SEC_Item1A_Final_Analysis.ipynb">SEC_Item1A_Final_Analysis.ipynb</a>.</p>
+</section>
 
-  <!-- 2. DATA & METHODOLOGY -->
-  <section id="methods" class="max-w-5xl mx-auto px-6 py-12 border-b border-khaki">
-    <div class="mb-8">
-      <span class="text-xs font-mono uppercase tracking-wider text-terracotta font-semibold">01 / Methodology</span>
-      <h2 class="font-serif text-2xl md:text-3xl font-semibold text-ink mt-1">Data Pipeline & Validation Design</h2>
-      <p class="text-sm text-muted mt-2 max-w-3xl">
-        Because 10-K Item 1A section lengths vary substantially across companies and fiscal years (ranging from ~10,000 to ~27,000 words), raw keyword counts are length-normalized per 10,000 words and paired with three robustness checks.
-      </p>
-    </div>
+<section id="findings">
+<h2>Findings</h2>
+<h3>Finding 1: The three firms moved differently</h3>
+<figure>
+<img src="cyber_keyword_trend.png" alt="Line chart of cybersecurity keyword mentions per 10,000 words in Item 1A by filing year, 2021 to 2025. Adobe rises from 2.57 to 17.35, Microsoft from 11.83 to 17.79, and Oracle stays between 5.62 and 8.14.">
+<figcaption>Figure 1. Keyword mentions per 10,000 Item 1A words, by filing year (n = 15 filings).</figcaption>
+</figure>
+<div class="tw"><table>
+<tr><th>Firm</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+<tr><td>Adobe</td><td>2.57</td><td>5.02</td><td>6.39</td><td>16.46</td><td>17.35</td></tr>
+<tr><td>Microsoft</td><td>11.83</td><td>14.46</td><td>15.84</td><td>14.71</td><td>17.79</td></tr>
+<tr><td>Oracle</td><td>5.62</td><td>7.15</td><td>8.14</td><td>7.79</td><td>7.71</td></tr>
+</table></div>
+<p>Adobe jumped between its 2023 and 2024 filings and stayed high. Microsoft was already rising before the rule (11.83 to 15.84 from 2021 to 2023). Oracle was fairly flat.</p>
 
-    <div class="grid md:grid-cols-3 gap-5 mb-6">
-      <div class="card-surface rounded-xl p-5">
-        <div class="w-8 h-8 rounded-lg bg-champagne border border-khaki flex items-center justify-center font-mono text-xs font-bold text-terracotta mb-3">1</div>
-        <h3 class="font-semibold text-base text-ink mb-2">Precision Regex Lexicon</h3>
-        <p class="text-sm text-muted leading-relaxed">
-          Extracted Item 1A via SEC EDGAR API/HTML parsers and matched a curated cybersecurity dictionary (<code class="text-xs bg-champagne px-1 py-0.5 rounded">cybersecurity</code>, <code class="text-xs bg-champagne px-1 py-0.5 rounded">ransomware</code>, <code class="text-xs bg-champagne px-1 py-0.5 rounded">data breach</code>, <code class="text-xs bg-champagne px-1 py-0.5 rounded">unauthorized access</code>, <code class="text-xs bg-champagne px-1 py-0.5 rounded">threat actor</code>, etc.) normalized per 10k words.
-        </p>
-      </div>
+<h3>Before vs. after, under two cutoffs</h3>
+<div class="tw"><table>
+<tr><th>Firm</th><th>Compliance threshold (Dec 15, 2023)</th><th>Adoption date (Jul 26, 2023)</th></tr>
+<tr><td>Adobe</td><td>7.61 → 17.35 (+127.96%); 4 Pre, 1 Post</td><td>4.66 → 16.90 (+262.76%); 3 Pre, 2 Post</td></tr>
+<tr><td>Microsoft</td><td>14.04 → 16.25 (+15.75%); 3 Pre, 2 Post</td><td>unchanged</td></tr>
+<tr><td>Oracle</td><td>6.97 → 7.75 (+11.21%); 3 Pre, 2 Post</td><td>unchanged</td></tr>
+</table></div>
+<p>Only Adobe’s classification changes: its 2024 filing covers a period ending December 1, 2023, two weeks before the compliance threshold but after the rule was adopted. The direction of change is stable, but Adobe’s percentage depends on where the line is drawn, so we rely more on the trend chart than on the percentages.</p>
 
-      <div class="card-surface rounded-xl p-5">
-        <div class="w-8 h-8 rounded-lg bg-champagne border border-khaki flex items-center justify-center font-mono text-xs font-bold text-sage mb-3">2</div>
-        <h3 class="font-semibold text-base text-ink mb-2">Dual-Cutoff Sensitivity Test</h3>
-        <p class="text-sm text-muted leading-relaxed">
-          Tested two regulatory dates: the <strong class="text-ink">Dec 15, 2023 mandatory compliance date</strong> versus the <strong class="text-ink">July 26, 2023 SEC adoption date</strong>. Adobe’s FY2024 ended Dec 1, 2023—falling squarely inside this 4.5-month window—allowing us to test anticipatory disclosure shifts.
-        </p>
-      </div>
+<h3>Finding 2: Part of Adobe’s increase sits next to SEC-rule references</h3>
+<figure>
+<img src="cyber_keyword_sec_split.png" alt="Stacked bar charts for Adobe, Microsoft, and Oracle, 2021 to 2025, splitting keyword mentions into those near an SEC-rule reference and all others. Only Adobe shows SEC-rule-related mentions, in 2024 and 2025.">
+<figcaption>Figure 2. Keyword rate split into mentions near an SEC-rule reference and all other mentions (per 10,000 words).</figcaption>
+</figure>
+<div class="tw"><table>
+<tr><th>Adobe filing year</th><th>Total matches</th><th>Near SEC reference</th><th>Other (per 10k words)</th><th>Near SEC (per 10k words)</th></tr>
+<tr><td>2023</td><td>7</td><td>0</td><td>6.39</td><td>0.00</td></tr>
+<tr><td>2024</td><td>16</td><td>4</td><td>12.34</td><td>4.11</td></tr>
+<tr><td>2025</td><td>17</td><td>3</td><td>14.28</td><td>3.06</td></tr>
+</table></div>
+<p>Microsoft and Oracle have no matches near an SEC reference in any year. Even without those matches, Adobe’s other mentions almost doubled from 2023 to 2024 (6.39 to 12.34), so referring to the rule explains only part of the increase. Because Adobe’s 2024 filing was written after adoption but before the compliance date, the pattern is consistent with a firm changing its wording early. We cannot show that the rule caused it.</p>
+</section>
 
-      <div class="card-surface rounded-xl p-5">
-        <div class="w-8 h-8 rounded-lg bg-champagne border border-khaki flex items-center justify-center font-mono text-xs font-bold text-slateaccent mb-3">3</div>
-        <h3 class="font-semibold text-base text-ink mb-2">SEC Proximity Split & Audit</h3>
-        <p class="text-sm text-muted leading-relaxed">
-          Split every keyword match into <strong class="text-ink">SEC-rule-adjacent</strong> (within ±150 characters of <em>SEC, Form 8-K, Item 1C, or disclosure rule</em>) vs. <strong class="text-ink">non-SEC mentions</strong>, plus a double-annotated 15-excerpt audit to separate compliance language from operational risk.
-        </p>
-      </div>
-    </div>
+<section id="validation">
+<h2>Manual validation of 15 sampled matches</h2>
+<p>Of 15 randomly sampled matches (5 per firm), <strong>6 were Risk-related, 7 Compliance-related, 2 Heading only, and 0 Unclear</strong>. About half of the sample is about rules rather than threats, so a higher keyword rate should not be read as deeper disclosure. Excerpts are shortened; “…” marks omitted text. Rows 2 and 4 come from the same sentence (counted twice), and rows 9 and 10 are the same section heading in different years.</p>
+<div class="tw"><table>
+<tr><th>#</th><th>Firm, filing year</th><th>Keyword</th><th>Label</th><th>Excerpt</th></tr>
+<tr><td>1</td><td>ADBE 2023</td><td>cybersecurity</td><td><span class="tag R">Risk-related</span></td><td>“A hybrid work environment may also present operational, <b>cybersecurity</b> and workplace culture challenges.” (passing mention)</td></tr>
+<tr><td>2</td><td>ADBE 2025</td><td>cybersecurity</td><td><span class="tag C">Compliance-related</span></td><td>“…requires us to make certain disclosures related to material <b>cybersecurity</b> incidents… on Form 8-K.”</td></tr>
+<tr><td>3</td><td>ADBE 2025</td><td>cybersecurity</td><td><span class="tag C">Compliance-related</span></td><td>“…as a violation of individual privacy, data protection rights or <b>cybersecurity</b> requirements, subjects us to public criticism, lawsuits, investigations…”</td></tr>
+<tr><td>4</td><td>ADBE 2025</td><td>Cybersecurity</td><td><span class="tag C">Compliance-related</span></td><td>“…the U.S. Securities and Exchange Commission’s Rules on <b>Cybersecurity</b> Risk Management, Strategy, Governance, and Incident Disclosure…”</td></tr>
+<tr><td>5</td><td>ADBE 2024</td><td>ransomware</td><td><span class="tag R">Risk-related</span></td><td>“…cyberattacks, computer viruses, <b>ransomware</b> or other malware, fraud, worms, social engineering…”</td></tr>
+<tr><td>6</td><td>MSFT 2021</td><td>cyberattacks</td><td><span class="tag R">Risk-related</span></td><td>“The <b>cyberattacks</b> uncovered in late 2020 known as ‘Solorigate’ or ‘Nobelium’ are an example of a supply chain attack…”</td></tr>
+<tr><td>7</td><td>MSFT 2023</td><td>cybersecurity</td><td><span class="tag C">Compliance-related</span></td><td>“…as new threats emerge, or emerging <b>cybersecurity</b> regulations in jurisdictions worldwide.”</td></tr>
+<tr><td>8</td><td>MSFT 2021</td><td>cybersecurity</td><td><span class="tag C">Compliance-related</span></td><td>“Legislative or regulatory action relating to <b>cybersecurity</b> requirements may increase the costs…”</td></tr>
+<tr><td>9</td><td>MSFT 2021</td><td>CYBERSECURITY</td><td><span class="tag H">Heading only</span></td><td>Section heading: “<b>CYBERSECURITY</b>, DATA PRIVACY, AND PLATFORM ABUSE RISKS”</td></tr>
+<tr><td>10</td><td>MSFT 2024</td><td>CYBERSECURITY</td><td><span class="tag H">Heading only</span></td><td>Same section heading as row 9.</td></tr>
+<tr><td>11</td><td>ORCL 2024</td><td>cyber threats</td><td><span class="tag R">Risk-related</span></td><td>“We believe that Oracle is a target for computer hackers, <b>cyber threats</b> and other bad actors…”</td></tr>
+<tr><td>12</td><td>ORCL 2022</td><td>cybersecurity</td><td><span class="tag C">Compliance-related</span></td><td>“…government entities that implement similar <b>cybersecurity</b> requirements.” (Department of Defense contracts)</td></tr>
+<tr><td>13</td><td>ORCL 2022</td><td>cyber-attack</td><td><span class="tag R">Risk-related</span></td><td>“If a <b>cyber-attack</b> or other security incident results in unauthorized access to or modification of our customers’ or suppliers’ data…”</td></tr>
+<tr><td>14</td><td>ORCL 2024</td><td>cyber-attack</td><td><span class="tag R">Risk-related</span></td><td>“If a <b>cyber-attack</b> or other security incident results in unauthorized access to, or modification or exfiltration of…”</td></tr>
+<tr><td>15</td><td>ORCL 2021</td><td>cybersecurity</td><td><span class="tag C">Compliance-related</span></td><td>“Compliance with these <b>cybersecurity</b> requirements is complex and costly…” (FedRAMP, CMMC)</td></tr>
+</table></div>
+</section>
 
-    <!-- Collapsible Reproducibility Code Snippet -->
-    <details class="card-surface rounded-xl p-4 no-print">
-      <summary class="cursor-pointer text-xs font-mono font-semibold text-muted hover:text-ink flex items-center justify-between">
-        <span>[+] View Core Normalization & SEC-Proximity Classification Logic (Python)</span>
-        <span class="text-terracotta">Reproducibility</span>
-      </summary>
-      <pre class="mt-3 p-4 bg-ink text-sand rounded-lg text-xs font-mono overflow-x-auto leading-relaxed"><code># Normalized cybersecurity keyword rate per 10,000 words & ±150-char SEC rule proximity check
-SEC_PROX_PATTERN = re.compile(
-    r"\b(?:sec|securities and exchange commission|form 8-k|8-k|item 1c|disclosure rules?|reporting rules?)\b",
-    re.IGNORECASE
-)
+<section id="interpretation">
+<h2>Interpretation and limitations</h2>
+<ul>
+<li><strong>Strongest claim supported:</strong> Cybersecurity-related language became clearly more frequent in Adobe’s Item 1A, rose gradually at Microsoft, and changed little at Oracle. The direction of Adobe’s change holds under both cutoffs, and some of it appears next to references to the SEC rule.</li>
+<li><strong>Claim not supported:</strong> That the SEC rule caused these changes, or that a higher keyword rate means more cyber risk or deeper disclosure. We have no comparison group, and about half of our hand-checked sample was about rules, not threats.</li>
+<li><strong>Important limitations:</strong>
+<ul>
+<li><em>Small, selected sample:</em> 15 filings from three large software firms; results should not be generalized.</li>
+<li><em>Item 1A vs. Item 1C:</em> the rule’s main new disclosures are in Item 1C, so Item 1A is only an indirect signal.</li>
+<li><em>Keyword measure:</em> the dictionary misses some wording and also counts rule references, headings, and repeated keywords in one sentence.</li>
+<li><em>Cutoffs and fiscal years:</em> the firms’ fiscal years end at different times (May, June, early December), and Adobe has only one or two Post filings, so its before/after numbers depend on the cutoff.</li>
+<li><em>Small validation and rough SEC split:</em> only 15 matches were checked, and the SEC split searches only 250 characters around each keyword, so it is a conservative lower bound.</li>
+<li><em>Text extraction:</em> automated extraction may keep page numbers or headings.</li>
+</ul></li>
+<li><strong>Social-science implications:</strong> Three firms facing the same rule wrote about cybersecurity in different ways, which suggests that company-specific choices (legal advice, habits, how a firm sees its own exposure) shape disclosure, not only regulation. Adobe’s early change is a possible sign that firms adjust once a rule is adopted, but we did not test this. Disclosure language is a form of organizational communication, not a direct measure of risk. A stronger study would add more firms and a comparison group and read Item 1C directly.</li>
+</ul>
+</section>
 
-def split_sec_adjacent_matches(text, pattern, window=150):
-    sec_adj, non_sec = 0, 0
-    for m in pattern.finditer(text):
-        snippet = text[max(0, m.start() - window):min(len(text), m.end() + window)]
-        if SEC_PROX_PATTERN.search(snippet):
-            sec_adj += 1
-        else:
-            non_sec += 1
-    return sec_adj, non_sec</code></pre>
-    </details>
-  </section>
+<section id="repro">
+<h2>Reproducibility</h2>
+<ul>
+<li><strong>Repository:</strong> <a href="https://github.com/lillianhe629/team-9-project">github.com/lillianhe629/team-9-project</a> (this page and the notebook are in the <code>sec_edgar_student_starter</code> folder).</li>
+<li><strong>Environment:</strong> run <code>uv sync --frozen</code> from the repository folder.</li>
+<li><strong>Run order:</strong> put <code>sec_risk_factors.csv</code> in the same folder as <code>SEC_Item1A_Final_Analysis.ipynb</code> and run the notebook from top to bottom. It writes <code>cybersecurity_analysis_results.csv</code>, <code>pre_post_comparison.csv</code>, <code>sec_rule_split.csv</code>, <code>cyber_keyword_trend.png</code>, and <code>cyber_keyword_sec_split.png</code>. The 15 reviewed labels are in <code>keyword_validation_reviewed.csv</code>.</li>
+<li><strong>Data access:</strong> the underlying filings are public on SEC EDGAR; the extracted Item 1A file was supplied by the course instructors, and readers without course access can rebuild it from EDGAR.</li>
+</ul>
+</section>
 
-  <!-- 3. KEY FINDINGS & VISUALIZATIONS -->
-  <section id="findings" class="max-w-5xl mx-auto px-6 py-12 border-b border-khaki">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-      <div>
-        <span class="text-xs font-mono uppercase tracking-wider text-terracotta font-semibold">02 / Empirical Findings</span>
-        <h2 class="font-serif text-2xl md:text-3xl font-semibold text-ink mt-1">Divergent Firm Trajectories & Decomposition</h2>
-      </div>
-      <!-- Toggle between Interactive Charts and Static Notebook PNGs -->
-      <div class="inline-flex rounded-lg bg-champagne p-1 border border-khaki text-xs font-medium no-print">
-        <button id="btn-interactive" onclick="toggleChartMode('interactive')" class="px-3 py-1.5 rounded-md bg-white text-ink shadow-sm transition">
-          Interactive Charts
-        </button>
-        <button id="btn-static" onclick="toggleChartMode('static')" class="px-3 py-1.5 rounded-md text-muted hover:text-ink transition">
-          Notebook PNGs
-        </button>
-      </div>
-    </div>
-
-    <!-- Finding 1: Longitudinal Trend -->
-    <div class="card-surface rounded-xl p-6 mb-8">
-      <div class="grid lg:grid-cols-3 gap-6 items-center">
-        <div class="lg:col-span-2">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="font-semibold text-base text-ink">Figure 1. Cybersecurity Mentions per 10,000 Words (FY2021–FY2025)</h3>
-          </div>
-          <!-- Interactive Chart Container -->
-          <div id="chart1-interactive" class="relative h-72 w-full">
-            <canvas id="trendChart"></canvas>
-          </div>
-          <!-- Static PNG Fallback -->
-          <div id="chart1-static" class="hidden">
-            <img src="cyber_keyword_trend.png" alt="Cybersecurity Keyword Rate Trend" class="w-full rounded-lg border border-khaki" />
-          </div>
-        </div>
-
-        <div class="bg-sand border border-khaki rounded-xl p-5 space-y-4">
-          <div class="text-xs font-mono uppercase tracking-wider text-terracotta font-semibold">Key Takeaways</div>
-          <div class="text-sm text-muted leading-relaxed">
-            <strong class="text-ink block mb-1">1. Sharp Surge at Adobe (+158% YoY):</strong>
-            Adobe jumped from <strong class="text-ink">6.39</strong> (FY2023) to <strong class="text-ink">16.46</strong> (FY2024) and <strong class="text-ink">17.87</strong> (FY2025)—surpassing Microsoft’s rate.
-          </div>
-          <div class="text-sm text-muted leading-relaxed">
-            <strong class="text-ink block mb-1">2. High-Baseline Stability at Microsoft:</strong>
-            Microsoft maintained an elevated baseline (12.02–14.37), rising only gradually (+8.7% post-cutoff).
-          </div>
-          <div class="text-sm text-muted leading-relaxed">
-            <strong class="text-ink block mb-1">3. Flat Trajectory at Oracle:</strong>
-            Oracle remained virtually unchanged across all five years (6.46–8.26 per 10k words).
-          </div>
-        </div>
-      </div>
-
-      <!-- Cutoff Sensitivity Comparison Bar -->
-      <div class="mt-6 pt-5 border-t border-khaki grid md:grid-cols-3 gap-4 text-xs">
-        <div class="bg-champagne/60 rounded-lg p-3.5 border border-khaki">
-          <span class="font-semibold text-ink block mb-1">Adobe Cutoff Sensitivity</span>
-          <span class="text-muted">Dec 15 Cutoff: <strong class="text-ink">+128.4%</strong> (1 post filing)<br/>Jul 26 Cutoff: <strong class="text-terracotta">+262.9%</strong> (2 post filings — captures FY24 filed Jan 2024)</span>
-        </div>
-        <div class="bg-champagne/60 rounded-lg p-3.5 border border-khaki">
-          <span class="font-semibold text-ink block mb-1">Microsoft Cutoff Sensitivity</span>
-          <span class="text-muted">Dec 15 Cutoff: <strong class="text-ink">+8.7%</strong> (12.97 → 14.09)<br/>Jul 26 Cutoff: <strong class="text-ink">+8.7%</strong> (Fiscal year ends June 30; unchanged)</span>
-        </div>
-        <div class="bg-champagne/60 rounded-lg p-3.5 border border-khaki">
-          <span class="font-semibold text-ink block mb-1">Oracle Cutoff Sensitivity</span>
-          <span class="text-muted">Dec 15 Cutoff: <strong class="text-ink">+2.1%</strong> (7.49 → 7.65)<br/>Jul 26 Cutoff: <strong class="text-ink">+2.1%</strong> (Fiscal year ends May 31; unchanged)</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Finding 2: SEC Rule Proximity Decomposition -->
-    <div class="card-surface rounded-xl p-6">
-      <div class="grid lg:grid-cols-3 gap-6 items-center">
-        <div class="lg:col-span-2">
-          <h3 class="font-semibold text-base text-ink mb-2">Figure 2. Decomposition: Direct SEC Rule Citations vs. General Risk Mentions</h3>
-          <div id="chart2-interactive" class="relative h-72 w-full">
-            <canvas id="stackedChart"></canvas>
-          </div>
-          <div id="chart2-static" class="hidden">
-            <img src="cyber_keyword_sec_split.png" alt="SEC Rule Adjacent vs Non-SEC Mentions" class="w-full rounded-lg border border-khaki" />
-          </div>
-        </div>
-
-        <div class="bg-sand border border-khaki rounded-xl p-5 space-y-4">
-          <div class="text-xs font-mono uppercase tracking-wider text-slateaccent font-semibold">Decomposition Insights</div>
-          <div class="text-sm text-muted leading-relaxed">
-            <strong class="text-ink block mb-1">Explicit SEC Rule References Only at Adobe:</strong>
-            Only Adobe added direct references to SEC / Form 8-K / Item 1C within ±150 characters of cybersecurity keywords in <strong class="text-ink">FY2024 (4 hits)</strong> and <strong class="text-ink">FY2025 (3 hits)</strong>.
-          </div>
-          <div class="text-sm text-muted leading-relaxed">
-            <strong class="text-ink block mb-1">Beyond Boilerplate Compliance:</strong>
-            Even after removing direct SEC-rule citations, Adobe’s non-SEC cybersecurity mention rate still more than doubled (from <strong class="text-ink">6.39</strong> in FY23 to <strong class="text-ink">14.23</strong> in FY24 and <strong class="text-ink">16.08</strong> in FY25), reflecting broader expansion of AI, product, and vendor security risk language.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. MANUAL VALIDATION AUDIT -->
-  <section id="validation" class="max-w-5xl mx-auto px-6 py-12 border-b border-khaki">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
-      <div>
-        <span class="text-xs font-mono uppercase tracking-wider text-terracotta font-semibold">03 / Qualitative Audit</span>
-        <h2 class="font-serif text-2xl md:text-3xl font-semibold text-ink mt-1">Manual Validation of 15 Random Excerpts</h2>
-        <p class="text-sm text-muted mt-1">
-          Two researchers independently annotated 15 stratified random matches (seed = 42) to verify precision and classify discourse framing.
-        </p>
-      </div>
-
-      <!-- Filter Pills -->
-      <div class="flex flex-wrap gap-2 text-xs font-medium no-print">
-        <button onclick="filterTable('all')" class="filter-btn active px-3 py-1.5 rounded-full bg-ink text-white transition">All (15)</button>
-        <button onclick="filterTable('Regulatory / Compliance')" class="filter-btn px-3 py-1.5 rounded-full bg-champagne text-ink border border-khaki hover:bg-khaki transition">Regulatory / Compliance (7)</button>
-        <button onclick="filterTable('Operational / Technical')" class="filter-btn px-3 py-1.5 rounded-full bg-champagne text-ink border border-khaki hover:bg-khaki transition">Operational / Technical (6)</button>
-        <button onclick="filterTable('Heading')" class="filter-btn px-3 py-1.5 rounded-full bg-champagne text-ink border border-khaki hover:bg-khaki transition">Section Heading (2)</button>
-      </div>
-    </div>
-
-    <!-- Summary Metrics -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-      <div class="card-surface rounded-xl p-4">
-        <div class="text-xs text-muted">Lexicon Precision</div>
-        <div class="font-serif text-2xl font-semibold text-sage mt-1">100% (15/15)</div>
-        <div class="text-xs text-muted mt-0.5">Zero false positives</div>
-      </div>
-      <div class="card-surface rounded-xl p-4">
-        <div class="text-xs text-muted">Regulatory / Compliance</div>
-        <div class="font-serif text-2xl font-semibold text-terracotta mt-1">46.7% (7/15)</div>
-        <div class="text-xs text-muted mt-0.5">Legal & reporting focus</div>
-      </div>
-      <div class="card-surface rounded-xl p-4">
-        <div class="text-xs text-muted">Operational / Technical</div>
-        <div class="font-serif text-2xl font-semibold text-slateaccent mt-1">40.0% (6/15)</div>
-        <div class="text-xs text-muted mt-0.5">Breaches, vectors & AI</div>
-      </div>
-      <div class="card-surface rounded-xl p-4">
-        <div class="text-xs text-muted">Structural Headings</div>
-        <div class="font-serif text-2xl font-semibold text-ink mt-1">13.3% (2/15)</div>
-        <div class="text-xs text-muted mt-0.5">Fixed boilerplate weight</div>
-      </div>
-    </div>
-
-    <!-- Interactive Validation Table -->
-    <div class="card-surface rounded-xl overflow-hidden">
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="bg-champagne border-b border-khaki text-ink font-semibold">
-              <th class="py-3 px-4">#</th>
-              <th class="py-3 px-4">Firm (FY)</th>
-              <th class="py-3 px-4">Keyword</th>
-              <th class="py-3 px-4">Framing Label</th>
-              <th class="py-3 px-4">Excerpt & Annotation Rationale</th>
-            </tr>
-          </thead>
-          <tbody id="validation-tbody" class="divide-y divide-khaki">
-            <!-- Populated by JS -->
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. SOCIAL SCIENCE IMPLICATIONS & LIMITATIONS -->
-  <section id="implications" class="max-w-5xl mx-auto px-6 py-12">
-    <div class="mb-8">
-      <span class="text-xs font-mono uppercase tracking-wider text-terracotta font-semibold">04 / Synthesis</span>
-      <h2 class="font-serif text-2xl md:text-3xl font-semibold text-ink mt-1">Social Science Implications & Methodological Limitations</h2>
-    </div>
-
-    <!-- 3 Social Science Implications -->
-    <div class="grid md:grid-cols-3 gap-5 mb-10">
-      <div class="bg-champagne/70 border border-khaki rounded-xl p-6">
-        <div class="text-xs font-mono text-terracotta font-semibold mb-2">IMPLICATION 01</div>
-        <h3 class="font-serif text-lg font-semibold text-ink mb-2">Heterogeneous Institutional Responses</h3>
-        <p class="text-sm text-muted leading-relaxed">
-          Uniform regulatory mandates do not trigger uniform organizational adaptation. Firm-level disclosure baselines, legal drafting conventions, and product portfolios shape whether a rule prompts major narrative restructuring (Adobe) or minimal adjustment (Oracle, Microsoft).
-        </p>
-      </div>
-
-      <div class="bg-champagne/70 border border-khaki rounded-xl p-6">
-        <div class="text-xs font-mono text-sage font-semibold mb-2">IMPLICATION 02</div>
-        <h3 class="font-serif text-lg font-semibold text-ink mb-2">Anticipatory Compliance Behavior</h3>
-        <p class="text-sm text-muted leading-relaxed">
-          Comparing the July 2023 adoption date against the December 2023 compliance deadline shows that firms can adjust risk language proactively once regulatory expectations crystallize, before formal enforcement begins.
-        </p>
-      </div>
-
-      <div class="bg-champagne/70 border border-khaki rounded-xl p-6">
-        <div class="text-xs font-mono text-slateaccent font-semibold mb-2">IMPLICATION 03</div>
-        <h3 class="font-serif text-lg font-semibold text-ink mb-2">Disclosure as Organizational Communication</h3>
-        <p class="text-sm text-muted leading-relaxed">
-          Higher keyword density does not prove higher underlying cyber vulnerability. Risk factors serve legal liability protection and stakeholder signaling; nearly half of our audited excerpts reflected regulatory compliance framing rather than technical incidents.
-        </p>
-      </div>
-    </div>
-
-    <!-- Limitations & Why Semantic Embeddings Were Dropped -->
-    <div class="card-surface rounded-xl p-6">
-      <h3 class="font-serif text-xl font-semibold text-ink mb-4">Scope Boundaries & Methodological Transparency</h3>
-      <div class="grid md:grid-cols-2 gap-6 text-sm text-muted leading-relaxed">
-        <ul class="space-y-3">
-          <li>
-            <strong class="text-ink">Descriptive Design (Non-Causal):</strong> With three large software firms and no unaffected control group, pre/post shifts reflect temporal associations rather than causal Difference-in-Differences estimates. Concurrent trends (e.g., generative AI rollout in 2023–2024) also shape risk narratives.
-          </li>
-          <li>
-            <strong class="text-ink">Item 1A vs. Item 1C Scope:</strong> The 2023 SEC rule introduced a dedicated <strong class="text-ink">Item 1C</strong> for cybersecurity governance. Because Item 1C did not exist pre-2023, analyzing Item 1A enables longitudinal continuity but captures spillover into general risk factors rather than total filing disclosure.
-          </li>
-        </ul>
-        <ul class="space-y-3">
-          <li>
-            <strong class="text-ink">Duplicate-Count & Heading Artifacts:</strong> Manual validation revealed that multi-keyword sentences (e.g., <em>"cybersecurity"</em> and <em>"data breaches"</em> in one clause) increment counts twice, and boilerplate section headings contribute a small fixed baseline.
-          </li>
-          <li>
-            <strong class="text-ink">Why Semantic Embeddings Were Excluded:</strong> We initially tested transformer document embeddings on Item 1A, but 10-K risk sections exceed standard context windows (causing truncation) and whole-document pooling conflates cybersecurity with unrelated macroeconomic or tax risks. Transparent keyword rates plus manual auditing proved far more interpretable.
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="border-t border-khaki bg-champagne/50 py-8">
-    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-muted gap-3">
-      <div>
-        <strong class="text-ink">COMPSS 211A Final Project</strong> — Computational Social Science, UC Berkeley (Fall 2026)
-      </div>
-      <div>
-        Data Source: U.S. SEC EDGAR Form 10-K Filings (FY2021–FY2025)
-      </div>
-    </div>
-  </footer>
-
-  <!-- Interactive Scripts -->
-  <script>
-    // 1. Toggle Interactive Charts vs Static PNGs
-    function toggleChartMode(mode) {
-      const btnInter = document.getElementById('btn-interactive');
-      const btnStatic = document.getElementById('btn-static');
-      const c1Inter = document.getElementById('chart1-interactive');
-      const c1Static = document.getElementById('chart1-static');
-      const c2Inter = document.getElementById('chart2-interactive');
-      const c2Static = document.getElementById('chart2-static');
-
-      if (mode === 'interactive') {
-        btnInter.classList.add('bg-white', 'text-ink', 'shadow-sm');
-        btnInter.classList.remove('text-muted');
-        btnStatic.classList.remove('bg-white', 'text-ink', 'shadow-sm');
-        btnStatic.classList.add('text-muted');
-        c1Inter.classList.remove('hidden'); c1Static.classList.add('hidden');
-        c2Inter.classList.remove('hidden'); c2Static.classList.add('hidden');
-      } else {
-        btnStatic.classList.add('bg-white', 'text-ink', 'shadow-sm');
-        btnStatic.classList.remove('text-muted');
-        btnInter.classList.remove('bg-white', 'text-ink', 'shadow-sm');
-        btnInter.classList.add('text-muted');
-        c1Static.classList.remove('hidden'); c1Inter.classList.add('hidden');
-        c2Static.classList.remove('hidden'); c2Inter.classList.add('hidden');
-      }
-    }
-
-    // 2. Render Chart 1: Longitudinal Line Chart
-    const ctxTrend = document.getElementById('trendChart').getContext('2d');
-    new Chart(ctxTrend, {
-      type: 'line',
-      data: {
-        labels: ['FY 2021', 'FY 2022', 'FY 2023', 'FY 2024', 'FY 2025'],
-        datasets: [
-          {
-            label: 'Adobe',
-            data: [4.26, 3.55, 6.39, 16.46, 17.87],
-            borderColor: '#B85D3B',
-            backgroundColor: '#B85D3B',
-            borderWidth: 2.5,
-            pointRadius: 4.5,
-            tension: 0.15
-          },
-          {
-            label: 'Microsoft',
-            data: [12.02, 13.71, 13.19, 13.81, 14.37],
-            borderColor: '#3B596A',
-            backgroundColor: '#3B596A',
-            borderWidth: 2.5,
-            pointRadius: 4.5,
-            tension: 0.15
-          },
-          {
-            label: 'Oracle',
-            data: [8.14, 6.46, 7.88, 8.26, 7.04],
-            borderColor: '#4A6B5D',
-            backgroundColor: '#4A6B5D',
-            borderWidth: 2.5,
-            pointRadius: 4.5,
-            tension: 0.15
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { position: 'top', labels: { usePointStyle: true, font: { family: 'Plus Jakarta Sans', size: 12 } } },
-          tooltip: {
-            callbacks: {
-              label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} per 10k words`
-            }
-          }
-        },
-        scales: {
-          y: {
-            beginAtZero: true,
-            max: 21,
-            title: { display: true, text: 'Mentions per 10,000 Words', font: { size: 11 } },
-            grid: { color: '#EFE9DF' }
-          },
-          x: { grid: { display: false } }
-        }
-      }
-    });
-
-    // 3. Render Chart 2: Stacked Bar Decomposition
-    const ctxStacked = document.getElementById('stackedChart').getContext('2d');
-    new Chart(ctxStacked, {
-      type: 'bar',
-      data: {
-        labels: [
-          'Adobe 21', 'Adobe 22', 'Adobe 23', 'Adobe 24', 'Adobe 25',
-          'MSFT 21', 'MSFT 22', 'MSFT 23', 'MSFT 24', 'MSFT 25',
-          'ORCL 21', 'ORCL 22', 'ORCL 23', 'ORCL 24', 'ORCL 25'
-        ],
-        datasets: [
-          {
-            label: 'Non-SEC Risk Mentions / 10k words',
-            data: [4.26, 3.55, 6.39, 14.23, 16.08, 12.02, 13.71, 13.19, 13.81, 14.37, 8.14, 6.46, 7.88, 8.26, 7.04],
-            backgroundColor: '#3B596A'
-          },
-          {
-            label: 'SEC-Rule-Adjacent Mentions / 10k words',
-            data: [0, 0, 0, 2.23, 1.79, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-            backgroundColor: '#B85D3B'
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { position: 'top', labels: { usePointStyle: true, font: { family: 'Plus Jakarta Sans', size: 11 } } }
-        },
-        scales: {
-          x: { stacked: true, ticks: { font: { size: 10 } }, grid: { display: false } },
-          y: {
-            stacked: true,
-            beginAtZero: true,
-            max: 21,
-            title: { display: true, text: 'Mentions per 10,000 Words', font: { size: 11 } },
-            grid: { color: '#EFE9DF' }
-          }
-        }
-      }
-    });
-
-    // 4. Manual Validation Data & Filtering
-    const validationRows = [
-      { id: 1, firm: 'Adobe (2024)', kw: 'cybersecurity', cat: 'Regulatory / Compliance', text: '“...our incident response policies and procedures and our cybersecurity disclosure controls and procedures...” — Discusses compliance & regulatory scrutiny.' },
-      { id: 2, firm: 'Adobe (2025)', kw: 'cybersecurity', cat: 'Regulatory / Compliance', text: '“...increasingly complex and evolving global cybersecurity, privacy and data protection laws...” — Dual-keyword sentence counted alongside Sample #4.' },
-      { id: 3, firm: 'Adobe (2025)', kw: 'cybersecurity', cat: 'Regulatory / Compliance', text: '“...regulations relating to cybersecurity, data privacy, AI, and consumer protection...” — Focuses on compliance penalties and reporting duties.' },
-      { id: 4, firm: 'Adobe (2025)', kw: 'data breaches', cat: 'Regulatory / Compliance', text: '“...data protection laws, including laws related to data breaches and incident reporting...” — Same clause as Sample #2; illustrates duplicate sentence weighting.' },
-      { id: 5, firm: 'Adobe (2025)', kw: 'cybersecurity', cat: 'Operational / Technical', text: '“...service interruptions, infrastructure outages, or cybersecurity incidents affecting cloud products...” — Core operational disruption risk.' },
-      { id: 6, firm: 'Microsoft (2021)', kw: 'data breaches', cat: 'Regulatory / Compliance', text: '“...growing number of regulations regarding data privacy and data breaches across jurisdictions...” — Legal and regulatory compliance exposure.' },
-      { id: 7, firm: 'Microsoft (2022)', kw: 'cyber-attacks', cat: 'Operational / Technical', text: '“...sophisticated cyber-attacks targeting enterprise cloud infrastructure and customer data...” — Concrete technical threat vector.' },
-      { id: 8, firm: 'Microsoft (2023)', kw: 'cybersecurity', cat: 'Regulatory / Compliance', text: '“...evolving cybersecurity regulatory frameworks and government reporting mandates...” — Regulatory compliance framing.' },
-      { id: 9, firm: 'Microsoft (2023)', kw: 'cyber-attacks', cat: 'Heading', text: '“Cyber-attacks and security vulnerabilities could lead to reduced revenue...” — Bold section subheading contributing fixed baseline count.' },
-      { id: 10, firm: 'Microsoft (2025)', kw: 'cyber-attacks', cat: 'Heading', text: '“Cyber-attacks and security vulnerabilities could lead to reduced revenue...” — Recurring section subheading across fiscal years.' },
-      { id: 11, firm: 'Oracle (2021)', kw: 'cybersecurity', cat: 'Regulatory / Compliance', text: '“...compliance with stringent data privacy and cybersecurity regulations worldwide...” — Legal compliance risk framing.' },
-      { id: 12, firm: 'Oracle (2021)', kw: 'cybersecurity', cat: 'Operational / Technical', text: '“...malicious actors seeking to bypass our cybersecurity controls and access hosted environments...” — Technical intrusion risk.' },
-      { id: 13, firm: 'Oracle (2023)', kw: 'unauthorized access', cat: 'Operational / Technical', text: '“...unauthorized access to, or disclosure of, sensitive customer or corporate information...” — Technical security breach mechanism.' },
-      { id: 14, firm: 'Oracle (2023)', kw: 'cybersecurity', cat: 'Operational / Technical', text: '“...third-party vendor cybersecurity failures could compromise service availability...” — Supply-chain operational risk.' },
-      { id: 15, firm: 'Oracle (2025)', kw: 'unauthorized access', cat: 'Operational / Technical', text: '“...vulnerability exploitation resulting in unauthorized access to cloud infrastructure...” — Technical vulnerability risk.' }
-    ];
-
-    function renderTable(filter) {
-      const tbody = document.getElementById('validation-tbody');
-      const filtered = filter === 'all' ? validationRows : validationRows.filter(r => r.cat === filter);
-      tbody.innerHTML = filtered.map(r => {
-        let badgeColor = 'bg-champagne text-ink border-khaki';
-        if (r.cat === 'Regulatory / Compliance') badgeColor = 'bg-terracotta/10 text-terracotta border-terracotta/30';
-        if (r.cat === 'Operational / Technical') badgeColor = 'bg-slateaccent/10 text-slateaccent border-slateaccent/30';
-        return `
-          <tr class="hover:bg-sand/70 transition">
-            <td class="py-3 px-4 font-mono text-muted">${r.id}</td>
-            <td class="py-3 px-4 font-semibold text-ink whitespace-nowrap">${r.firm}</td>
-            <td class="py-3 px-4 font-mono text-xs text-muted">${r.kw}</td>
-            <td class="py-3 px-4 whitespace-nowrap">
-              <span class="px-2 py-0.5 rounded-full border text-[11px] font-medium ${badgeColor}">${r.cat}</span>
-            </td>
-            <td class="py-3 px-4 text-muted leading-relaxed">${r.text}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function filterTable(cat) {
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.classList.remove('bg-ink', 'text-white');
-        btn.classList.add('bg-champagne', 'text-ink');
-      });
-      event.target.classList.remove('bg-champagne', 'text-ink');
-      event.target.classList.add('bg-ink', 'text-white');
-      renderTable(cat);
-    }
-
-    // Initial render
-    renderTable('all');
-  </script>
+<section id="refs">
+<h2>References</h2>
+<ul>
+<li>U.S. Securities and Exchange Commission. EDGAR, Form 10-K annual filings of Adobe, Microsoft, and Oracle (Item 1A). <a href="https://www.sec.gov/edgar">sec.gov/edgar</a></li>
+<li>U.S. Securities and Exchange Commission. <a href="https://www.sec.gov/resources-small-businesses/small-business-compliance-guides/cybersecurity-risk-management-strategy-governance-incident-disclosure">Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure</a> (compliance guide to the 2023 rule).</li>
+<li>DiMaggio, P. J., &amp; Powell, W. W. (1983). The iron cage revisited: Institutional isomorphism and collective rationality in organizational fields. <em>American Sociological Review, 48</em>(2), 147–160.</li>
+<li>Software: Python, pandas, matplotlib, and the Python <code>re</code> module.</li>
+</ul>
+</section>
+</main>
+<footer>COMPSS 211A Final Project · Team 9</footer>
 </body>
 </html>
