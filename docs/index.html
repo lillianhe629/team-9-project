@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybersecurity Risk-Disclosure Language Around the 2023 SEC Rule | COMPSS 211A</title>
+<style>
+:root{--bg:#FAF8F5;--ink:#1F2421;--mut:#5A605C;--line:#E5DDD0;--card:#fff;--acc:#B85D3B;--chip:#F2ECE4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:sticky;top:0;background:rgba(250,248,245,.96);border-bottom:1px solid var(--line);padding:.6rem 1rem;font-size:.85rem;z-index:5}
+nav a{color:var(--mut);margin-right:1rem;text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+main,header{max-width:960px;margin:0 auto;padding:0 1.25rem}
+header{padding-top:2.5rem;padding-bottom:1rem}
+h1{font:600 2rem/1.2 Georgia,serif;margin:.2rem 0 .6rem}
+h2{font:600 1.5rem Georgia,serif;margin:0 0 .6rem}
+h3{font-size:1.05rem;margin:1.2rem 0 .4rem}
+section{padding:2rem 0;border-top:1px solid var(--line)}
+.team{color:var(--mut);font-size:.95rem}
+.sum{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0}
+figure{margin:1rem 0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:.88rem;color:var(--mut);margin-top:.4rem}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem;background:#fff}
+th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--chip)}
+code{background:var(--chip);padding:.05rem .3rem;border-radius:4px;font-size:.88em}
+a{color:#3B596A}
+.tag{font-size:.75rem;font-weight:600;padding:.1rem .45rem;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.R{background:#E8EEF1}.C{background:#F6E6DF}.H{background:#EEE}
+footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--mut);font-size:.85rem;text-align:center}
+@media print{nav{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav>
+<a href="#overview">Overview</a><a href="#question">Question</a><a href="#data">Data</a><a href="#methods">Methods</a><a href="#findings">Findings</a><a href="#validation">Validation</a><a href="#interpretation">Interpretation &amp; Limitations</a><a href="#repro">Reproducibility</a><a href="#refs">References</a>
+</nav>
+
+  <!-- 1. HERO & RESEARCH QUESTION -->
+  <header id="overview" class="max-w-5xl mx-auto px-6 pt-14 pb-12 border-b border-khaki">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne border border-khaki text-xs font-medium text-muted mb-5">
+      <span>Computational Social Science Final Project</span>
+      <span>•</span>
+      <span>SEC EDGAR Item 1A (FY2021–FY2025)</span>
+    </div>
+    <h1 class="font-serif text-3xl md:text-5xl font-semibold leading-tight text-ink mb-5">
+      How Do Enterprise Software Firms Adjust Cybersecurity Risk Disclosures Around the 2023 SEC Rule?
+    </h1>
+    <p class="text-base md:text-lg text-muted leading-relaxed max-w-3xl mb-8">
+      A longitudinal comparative text analysis of <strong class="text-ink font-semibold">15 Form 10-K filings</strong> across <strong class="text-ink font-semibold">Adobe, Microsoft, and Oracle</strong> examining whether uniform regulatory mandates produce convergent or divergent corporate risk communication.
+    </p>
+
+    <!-- Research Question & Motivation Grid -->
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="md:col-span-2 card-surface rounded-xl p-6">
+        <div class="text-xs font-mono uppercase tracking-wider text-terracotta font-semibold mb-2">Core Research Question</div>
+        <p class="font-serif text-xl text-ink leading-snug mb-3">
+          How did cybersecurity disclosure frequency and framing change in Item 1A Risk Factors across major enterprise software firms before and after the 2023 SEC Cybersecurity Disclosure Rule?
+        </p>
+        <p class="text-sm text-muted leading-relaxed">
+          <strong class="text-ink">Social Science Motivation:</strong> In organizational sociology and institutional theory, firms facing identical regulatory shocks rarely respond uniformly. Analyzing how firms alter risk narratives reveals whether disclosure expansion reflects substantive operational framing or defensive compliance language—and whether firms react ahead of mandatory enforcement deadlines.
+        </p>
+      </div>
+
+      <div class="bg-champagne border border-khaki rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-wider text-muted font-semibold mb-3">Corpus Snapshot</div>
+          <ul class="space-y-2.5 text-sm">
+            <li class="flex justify-between border-b border-khaki pb-1.5">
+              <span class="text-muted">Firms Analyzed</span>
+              <span class="font-semibold text-ink">Adobe, Microsoft, Oracle</span>
+            </li>
+            <li class="flex justify-between border-b border-khaki pb-1.5">
+              <span class="text-muted">Filings & Window</span>
+              <span class="font-semibold text-ink">15 10-Ks (2021–2025)</span>
+            </li>
+            <li class="flex justify-between border-b border-khaki pb-1.5">
+              <span class="text-muted">Section Extracted</span>
+              <span class="font-semibold text-ink">Item 1A (Risk Factors)</span>
+            </li>
+            <li class="flex justify-between">
+              <span class="text-muted">Primary Metric</span>
+              <span class="font-semibold text-terracotta">Mentions / 10,000 words</span>
+            </li>
+          </ul>
+        </div>
+        <div class="mt-4 pt-3 border-t border-khaki text-xs text-muted">
+          Rule Adopted: <strong class="text-ink">Jul 26, 2023</strong><br/>
+          Mandatory Compliance: <strong class="text-ink">Dec 15, 2023</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<main>
+<section id="question">
+<h2>Research question and motivation</h2>
+<p><strong>Research question:</strong> How did cybersecurity-related keyword frequency in Item 1A of Adobe, Microsoft, and Oracle 10-K filings change from 2021 to 2025, particularly around the SEC’s 2023 cybersecurity disclosure rule?</p>
+<p><strong>Why it matters.</strong> Firms facing the same new rule do not always respond in the same way. In organizational sociology and institutional theory, how firms word their public risk statements can show whether a rule changes everyone’s behavior, or whether firms respond differently and at different times. Risk disclosures are also messages to investors and regulators, so they are a form of organizational communication, not a direct measure of how risky a firm is.</p>
+<p><strong>Key terms.</strong> A <em>10-K</em> is a U.S. public company’s annual report. <em>Item 1A</em> is its Risk Factors section. The SEC’s 2023 rule (adopted July 26, 2023; first annual disclosures required for fiscal years ending on or after December 15, 2023) requires companies to report material cybersecurity incidents and to describe their cybersecurity risk management in a new section, <em>Item 1C</em>.</p>
+</section>
+
+<section id="data">
+<h2>Data</h2>
+<ul>
+<li><strong>Source:</strong> Item 1A text from annual 10-K filings on <a href="https://www.sec.gov/edgar">SEC EDGAR</a>, extracted and supplied by the course instructors.</li>
+<li><strong>Unit of analysis:</strong> one row is one company’s Item 1A in one filing year.</li>
+<li><strong>Coverage:</strong> Adobe (ADBE), Microsoft (MSFT), and Oracle (ORCL); filing years 2021–2025; 15 filings in total (3 firms × 5 years). We keep Item 1A only and do not analyze other sections. Years on this page are <em>filing years</em>, not fiscal years: for example, Adobe’s 2024 filing covers a fiscal period that ended December 1, 2023.</li>
+<li><strong>Access and ethics:</strong> The filings are public and contain no personal data. The extraction may still contain page numbers, headings, or table-of-contents fragments. The sample is three large software firms, so it is not representative of all companies.</li>
+</ul>
+</section>
+
+<section id="methods">
+<h2>Methods</h2>
+<p><strong>1. Keyword rate.</strong> We count five groups of expressions, ignoring capitalization: <code>cybersecurity</code>, <code>cyberattack</code>/<code>cyber-attack</code>, <code>cyber threat</code>, <code>ransomware</code>, and <code>data breach</code>. We leave out ambiguous words such as “security,” “incident,” and “cyber.” Because filings differ in length, we report <strong>mentions per 10,000 Item 1A words</strong>. This measures how often this language appears, not how complete a firm’s disclosure is.</p>
+<p><strong>2. Before/after comparison with two cutoffs.</strong> Main cutoff: filings whose fiscal period ends on or after <strong>December 15, 2023</strong> (the compliance threshold) count as “Post.” As a sensitivity check we also use the <strong>July 26, 2023</strong> adoption date.</p>
+<p><strong>3. Manual validation.</strong> We randomly sampled 5 keyword matches per firm (random seed 42), read the surrounding text, and labeled each as <em>Risk-related</em>, <em>Compliance-related</em>, <em>Heading only</em>, or <em>Unclear</em>. Two team members read and labeled the excerpts and settled disagreements by discussion.</p>
+<p><strong>4. SEC-reference split.</strong> We flag each match whose surrounding text (250 characters on each side) contains “Securities and Exchange Commission,” “SEC,” “Form 8-K,” or “Item 1C.” This is a rough indicator and misses other rule-related wording.</p>
+<p>We also tried semantic embeddings but dropped them: long documents get truncated, and whole-section averages mix cybersecurity with many unrelated risk topics. Code: <a href="https://github.com/lillianhe629/team-9-project/blob/main/sec_edgar_student_starter/SEC_Item1A_Final_Analysis.ipynb">SEC_Item1A_Final_Analysis.ipynb</a>.</p>
+</section>
+
+<section id="findings">
+<h2>Findings</h2>
+<h3>Finding 1: The three firms moved differently</h3>
+<figure>
+<img src="cyber_keyword_trend.png" alt="Line chart of cybersecurity keyword mentions per 10,000 words in Item 1A by filing year, 2021 to 2025. Adobe rises from 2.57 to 17.35, Microsoft from 11.83 to 17.79, and Oracle stays between 5.62 and 8.14.">
+<figcaption>Figure 1. Keyword mentions per 10,000 Item 1A words, by filing year (n = 15 filings).</figcaption>
+</figure>
+<div class="tw"><table>
+<tr><th>Firm</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+<tr><td>Adobe</td><td>2.57</td><td>5.02</td><td>6.39</td><td>16.46</td><td>17.35</td></tr>
+<tr><td>Microsoft</td><td>11.83</td><td>14.46</td><td>15.84</td><td>14.71</td><td>17.79</td></tr>
+<tr><td>Oracle</td><td>5.62</td><td>7.15</td><td>8.14</td><td>7.79</td><td>7.71</td></tr>
+</table></div>
+<p>Adobe jumped between its 2023 and 2024 filings and stayed high. Microsoft was already rising before the rule (11.83 to 15.84 from 2021 to 2023). Oracle was fairly flat.</p>
+
+<h3>Before vs. after, under two cutoffs</h3>
+<div class="tw"><table>
+<tr><th>Firm</th><th>Compliance threshold (Dec 15, 2023)</th><th>Adoption date (Jul 26, 2023)</th></tr>
+<tr><td>Adobe</td><td>7.61 → 17.35 (+127.96%); 4 Pre, 1 Post</td><td>4.66 → 16.90 (+262.76%); 3 Pre, 2 Post</td></tr>
+<tr><td>Microsoft</td><td>14.04 → 16.25 (+15.75%); 3 Pre, 2 Post</td><td>unchanged</td></tr>
+<tr><td>Oracle</td><td>6.97 → 7.75 (+11.21%); 3 Pre, 2 Post</td><td>unchanged</td></tr>
+</table></div>
+<p>Only Adobe’s classification changes: its 2024 filing covers a period ending December 1, 2023, two weeks before the compliance threshold but after the rule was adopted. The direction of change is stable, but Adobe’s percentage depends on where the line is drawn, so we rely more on the trend chart than on the percentages.</p>
+
+<h3>Finding 2: Part of Adobe’s increase sits next to SEC-rule references</h3>
+<figure>
+<img src="cyber_keyword_sec_split.png" alt="Stacked bar charts for Adobe, Microsoft, and Oracle, 2021 to 2025, splitting keyword mentions into those near an SEC-rule reference and all others. Only Adobe shows SEC-rule-related mentions, in 2024 and 2025.">
+<figcaption>Figure 2. Keyword rate split into mentions near an SEC-rule reference and all other mentions (per 10,000 words).</figcaption>
+</figure>
+<div class="tw"><table>
+<tr><th>Adobe filing year</th><th>Total matches</th><th>Near SEC reference</th><th>Other (per 10k words)</th><th>Near SEC (per 10k words)</th></tr>
+<tr><td>2023</td><td>7</td><td>0</td><td>6.39</td><td>0.00</td></tr>
+<tr><td>2024</td><td>16</td><td>4</td><td>12.34</td><td>4.11</td></tr>
+<tr><td>2025</td><td>17</td><td>3</td><td>14.28</td><td>3.06</td></tr>
+</table></div>
+<p>Microsoft and Oracle have no matches near an SEC reference in any year. Even without those matches, Adobe’s other mentions almost doubled from 2023 to 2024 (6.39 to 12.34), so referring to the rule explains only part of the increase. Because Adobe’s 2024 filing was written after adoption but before the compliance date, the pattern is consistent with a firm changing its wording early. We cannot show that the rule caused it.</p>
+</section>
+
+<section id="validation">
+<h2>Manual validation of 15 sampled matches</h2>
+<p>Of 15 randomly sampled matches (5 per firm), <strong>6 were Risk-related, 7 Compliance-related, 2 Heading only, and 0 Unclear</strong>. About half of the sample is about rules rather than threats, so a higher keyword rate should not be read as deeper disclosure. Excerpts are shortened; “…” marks omitted text. Rows 2 and 4 come from the same sentence (counted twice), and rows 9 and 10 are the same section heading in different years.</p>
+<div class="tw"><table>
+<tr><th>#</th><th>Firm, filing year</th><th>Keyword</th><th>Label</th><th>Excerpt</th></tr>
+<tr><td>1</td><td>ADBE 2023</td><td>cybersecurity</td><td><span class="tag R">Risk-related</span></td><td>“A hybrid work environment may also present operational, <b>cybersecurity</b> and workplace culture challenges.” (passing mention)</td></tr>
+<tr><td>2</td><td>ADBE 2025</td><td>cybersecurity</td><td><span class="tag C">Compliance-related</span></td><td>“…requires us to make certain disclosures related to material <b>cybersecurity</b> incidents… on Form 8-K.”</td></tr>
+<tr><td>3</td><td>ADBE 2025</td><td>cybersecurity</td><td><span class="tag C">Compliance-related</span></td><td>“…as a violation of individual privacy, data protection rights or <b>cybersecurity</b> requirements, subjects us to public criticism, lawsuits, investigations…”</td></tr>
+<tr><td>4</td><td>ADBE 2025</td><td>Cybersecurity</td><td><span class="tag C">Compliance-related</span></td><td>“…the U.S. Securities and Exchange Commission’s Rules on <b>Cybersecurity</b> Risk Management, Strategy, Governance, and Incident Disclosure…”</td></tr>
+<tr><td>5</td><td>ADBE 2024</td><td>ransomware</td><td><span class="tag R">Risk-related</span></td><td>“…cyberattacks, computer viruses, <b>ransomware</b> or other malware, fraud, worms, social engineering…”</td></tr>
+<tr><td>6</td><td>MSFT 2021</td><td>cyberattacks</td><td><span class="tag R">Risk-related</span></td><td>“The <b>cyberattacks</b> uncovered in late 2020 known as ‘Solorigate’ or ‘Nobelium’ are an example of a supply chain attack…”</td></tr>
+<tr><td>7</td><td>MSFT 2023</td><td>cybersecurity</td><td><span class="tag C">Compliance-related</span></td><td>“…as new threats emerge, or emerging <b>cybersecurity</b> regulations in jurisdictions worldwide.”</td></tr>
+<tr><td>8</td><td>MSFT 2021</td><td>cybersecurity</td><td><span class="tag C">Compliance-related</span></td><td>“Legislative or regulatory action relating to <b>cybersecurity</b> requirements may increase the costs…”</td></tr>
+<tr><td>9</td><td>MSFT 2021</td><td>CYBERSECURITY</td><td><span class="tag H">Heading only</span></td><td>Section heading: “<b>CYBERSECURITY</b>, DATA PRIVACY, AND PLATFORM ABUSE RISKS”</td></tr>
+<tr><td>10</td><td>MSFT 2024</td><td>CYBERSECURITY</td><td><span class="tag H">Heading only</span></td><td>Same section heading as row 9.</td></tr>
+<tr><td>11</td><td>ORCL 2024</td><td>cyber threats</td><td><span class="tag R">Risk-related</span></td><td>“We believe that Oracle is a target for computer hackers, <b>cyber threats</b> and other bad actors…”</td></tr>
+<tr><td>12</td><td>ORCL 2022</td><td>cybersecurity</td><td><span class="tag C">Compliance-related</span></td><td>“…government entities that implement similar <b>cybersecurity</b> requirements.” (Department of Defense contracts)</td></tr>
+<tr><td>13</td><td>ORCL 2022</td><td>cyber-attack</td><td><span class="tag R">Risk-related</span></td><td>“If a <b>cyber-attack</b> or other security incident results in unauthorized access to or modification of our customers’ or suppliers’ data…”</td></tr>
+<tr><td>14</td><td>ORCL 2024</td><td>cyber-attack</td><td><span class="tag R">Risk-related</span></td><td>“If a <b>cyber-attack</b> or other security incident results in unauthorized access to, or modification or exfiltration of…”</td></tr>
+<tr><td>15</td><td>ORCL 2021</td><td>cybersecurity</td><td><span class="tag C">Compliance-related</span></td><td>“Compliance with these <b>cybersecurity</b> requirements is complex and costly…” (FedRAMP, CMMC)</td></tr>
+</table></div>
+</section>
+
+<section id="interpretation">
+<h2>Interpretation and limitations</h2>
+<ul>
+<li><strong>Strongest claim supported:</strong> Cybersecurity-related language became clearly more frequent in Adobe’s Item 1A, rose gradually at Microsoft, and changed little at Oracle. The direction of Adobe’s change holds under both cutoffs, and some of it appears next to references to the SEC rule.</li>
+<li><strong>Claim not supported:</strong> That the SEC rule caused these changes, or that a higher keyword rate means more cyber risk or deeper disclosure. We have no comparison group, and about half of our hand-checked sample was about rules, not threats.</li>
+<li><strong>Important limitations:</strong>
+<ul>
+<li><em>Small, selected sample:</em> 15 filings from three large software firms; results should not be generalized.</li>
+<li><em>Item 1A vs. Item 1C:</em> the rule’s main new disclosures are in Item 1C, so Item 1A is only an indirect signal.</li>
+<li><em>Keyword measure:</em> the dictionary misses some wording and also counts rule references, headings, and repeated keywords in one sentence.</li>
+<li><em>Cutoffs and fiscal years:</em> the firms’ fiscal years end at different times (May, June, early December), and Adobe has only one or two Post filings, so its before/after numbers depend on the cutoff.</li>
+<li><em>Small validation and rough SEC split:</em> only 15 matches were checked, and the SEC split searches only 250 characters around each keyword, so it is a conservative lower bound.</li>
+<li><em>Text extraction:</em> automated extraction may keep page numbers or headings.</li>
+</ul></li>
+<li><strong>Social-science implications:</strong> Three firms facing the same rule wrote about cybersecurity in different ways, which suggests that company-specific choices (legal advice, habits, how a firm sees its own exposure) shape disclosure, not only regulation. Adobe’s early change is a possible sign that firms adjust once a rule is adopted, but we did not test this. Disclosure language is a form of organizational communication, not a direct measure of risk. A stronger study would add more firms and a comparison group and read Item 1C directly.</li>
+</ul>
+</section>
+
+<section id="repro">
+<h2>Reproducibility</h2>
+<ul>
+<li><strong>Repository:</strong> <a href="https://github.com/lillianhe629/team-9-project">github.com/lillianhe629/team-9-project</a> (this page and the notebook are in the <code>sec_edgar_student_starter</code> folder).</li>
+<li><strong>Environment:</strong> run <code>uv sync --frozen</code> from the repository folder.</li>
+<li><strong>Run order:</strong> put <code>sec_risk_factors.csv</code> in the same folder as <code>SEC_Item1A_Final_Analysis.ipynb</code> and run the notebook from top to bottom. It writes <code>cybersecurity_analysis_results.csv</code>, <code>pre_post_comparison.csv</code>, <code>sec_rule_split.csv</code>, <code>cyber_keyword_trend.png</code>, and <code>cyber_keyword_sec_split.png</code>. The 15 reviewed labels are in <code>keyword_validation_reviewed.csv</code>.</li>
+<li><strong>Data access:</strong> the underlying filings are public on SEC EDGAR; the extracted Item 1A file was supplied by the course instructors, and readers without course access can rebuild it from EDGAR.</li>
+</ul>
+</section>
+
+<section id="refs">
+<h2>References</h2>
+<ul>
+<li>U.S. Securities and Exchange Commission. EDGAR, Form 10-K annual filings of Adobe, Microsoft, and Oracle (Item 1A). <a href="https://www.sec.gov/edgar">sec.gov/edgar</a></li>
+<li>U.S. Securities and Exchange Commission. <a href="https://www.sec.gov/resources-small-businesses/small-business-compliance-guides/cybersecurity-risk-management-strategy-governance-incident-disclosure">Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure</a> (compliance guide to the 2023 rule).</li>
+<li>DiMaggio, P. J., &amp; Powell, W. W. (1983). The iron cage revisited: Institutional isomorphism and collective rationality in organizational fields. <em>American Sociological Review, 48</em>(2), 147–160.</li>
+<li>Software: Python, pandas, matplotlib, and the Python <code>re</code> module.</li>
+</ul>
+</section>
+</main>
+<footer>COMPSS 211A Final Project · Team 9</footer>
+</body>
+</html>
