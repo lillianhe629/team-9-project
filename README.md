@@ -6,7 +6,8 @@
 
 This project examines how cybersecurity-related language in the Item 1A Risk Factors sections of Adobe, Microsoft, and Oracle annual 10-K filings changed from 2021 to 2025 around the SEC’s 2023 cybersecurity disclosure rule. We ask whether firms facing the same regulatory change adjusted their disclosure language in similar ways. Corporate risk disclosures are a form of organizational communication shaped by regulatory expectations and firm-specific choices.
 
-- [Final project website (HTML)](docs/index.html)
+- [Final project website (GitHub Pages)](https://lillianhe629.github.io/team-9-project/)
+- [Website source (HTML)](docs/index.html)
 - [Final analysis notebook](sec_edgar_student_starter/SEC_Item1A_Final_Analysis.ipynb)
 - [SEC rule compliance guide](https://www.sec.gov/resources-small-businesses/small-business-compliance-guides/cybersecurity-risk-management-strategy-governance-incident-disclosure)
 
